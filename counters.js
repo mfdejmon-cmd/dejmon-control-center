@@ -66,14 +66,15 @@
   }
   async function visits() {
     if(!/^[a-z0-9-]{2,63}$/.test(goatCode)) return;
-    if(navigator.doNotTrack==="1" || navigator.globalPrivacyControl===true) return;
     const base="https://"+goatCode+".goatcounter.com";
-    const script=document.createElement("script");
-    script.async=true;
-    script.src="https://gc.zgo.at/count.js";
-    script.setAttribute("data-goatcounter",base+"/count");
-    script.setAttribute("data-goatcounter-settings",JSON.stringify({path:"/dcc-site",title:"Dejmon Control Center",referrer:""}));
-    document.head.appendChild(script);
+    if(navigator.doNotTrack!=="1" && navigator.globalPrivacyControl!==true) {
+      const script=document.createElement("script");
+      script.async=true;
+      script.src="https://gc.zgo.at/count.js";
+      script.setAttribute("data-goatcounter",base+"/count");
+      script.setAttribute("data-goatcounter-settings",JSON.stringify({path:"/dcc-site",title:"Dejmon Control Center",referrer:""}));
+      document.head.appendChild(script);
+    }
     const data=await get(base+"/counter/"+encodeURIComponent("/dcc-site")+".json");
     if(typeof data.count==="string" && /^[\d\s,.]+$/.test(data.count)) {
       states.visits=data.count;refreshLabels();
