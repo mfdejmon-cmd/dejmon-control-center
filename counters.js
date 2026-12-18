@@ -5,7 +5,7 @@
   const publicSite = location.protocol === "https:" &&
       location.hostname === "mfdejmon-cmd.github.io" &&
       /^\/dejmon-control-center(?:\/|$)/.test(location.pathname);
-  const goatCode = ""; // set only after explicit account/privacy approval
+  const goatCode = "dejmon-control-center";
   let releasedAsset = null;
   const states = {visits: null, downloads: null};
   function refreshLabels() {
