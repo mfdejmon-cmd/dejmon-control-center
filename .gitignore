@@ -1,0 +1,15 @@
+# Private originals and local backups
+originaly/
+zaloha/
+záloha/
+*.zip
+*.bak
+*.log
+POZOR-originaly-nepublikovat.txt
+# Temporary and local development files
+__pycache__/
+*.pyc
+.env
+.env.*
+.aktualizace-*.lock
+.v*-priprava-*/
