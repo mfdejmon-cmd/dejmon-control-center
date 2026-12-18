@@ -1,24 +1,23 @@
 # Dejmon Control Center (DCC)
+**Miroslav Fotyi (Dejmon)** · Vývoj ve spolupráci s ChatGPT / Developed with ChatGPT.
 
-Nezávislý nástroj pro sledování hardwaru a chlazení v Linuxu / Independent Linux hardware monitoring and cooling utility.
+Nezávislý nástroj pro sledování hardwaru v Linuxu / Independent Linux hardware monitoring utility.
 
-**Autor / Author:** Miroslav Fotyi (Dejmon) · Vývoj ve spolupráci s ChatGPT / Developed with ChatGPT.
-
-## Web / Website
-
-- [Web V6 / Website V6](index.html)
+- [Web V8](index.html)
 - [Čeština](dokumentace/README.cs.md)
 - [English](dokumentace/README.en.md)
 - [Deutsch](dokumentace/README.de.md)
 - [Français](dokumentace/README.fr.md)
 - [Español](dokumentace/README.es.md)
 
-## Stav / Status
+V57 ověřena na Dell G15 5530 / Zorin OS 18.2; DEB Test 1 na Latitude E6410 / Linux Mint 22.3. RC1 ověřen na E6410 pro instalaci a čtení SATA SMART bez hesla. Finální DEB 1.0.0 úspěšně otestován na Dell G15 5530: instalace, spuštění, SMART bez hesla, systray a automatický start po ručním nastavení. Balíček pouze monitoruje; ruční regulace chlazení a změny BIOSu nejsou součástí balíčku. Licence DCC 1.0 schválena; veřejné vydání až po kontrole. Snímky V53 jsou historické.
 
-Tento návrh webu popisuje vývojovou aplikaci V53, prakticky zkoušenou na Dell G15 5530 se Zorin OS 18.2 (X11). Snímky vznikly před přejmenováním projektu. Veřejný instalátor ani konečná licence vlastního kódu zatím nejsou vydány. Plánováno zdarma pro nekomerční použití se zachováním autorství. Projekt není oficiálním produktem Dell ani společností Dell podporován.
-
-This website draft describes development version V53, tested in practice on a Dell G15 5530 running Zorin OS 18.2 (X11). Screenshots predate the project rename. No public installer or final license for the project code has been released. Free non-commercial use with attribution is planned. This is not an official Dell product or endorsed by Dell.
+V57 tested on Dell G15 5530 / Zorin OS 18.2; DEB Test 1 on Latitude E6410 / Linux Mint 22.3. RC1 installation and passwordless SATA SMART tested on E6410. Final DEB 1.0.0 successfully tested on Dell G15 5530: installation, launch, passwordless SMART, tray and manually configured autostart. The package monitors only; no manual fan adjustments or BIOS changes. DCC License 1.0 approved; public release follows verification. V53 screenshots are historical.
 
 Kontakt / Contact: [dcc.dejmon@gmail.com](mailto:dcc.dejmon@gmail.com)
 
-© 2026 Miroslav Fotyi (Dejmon).
+© 2026 Miroslav Fotyi (Dejmon). DCC is not affiliated with or endorsed by Dell.
+
+- [Licence / License](LICENSE.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
+- [LGPL 2.1](LGPL-2.1.txt)
