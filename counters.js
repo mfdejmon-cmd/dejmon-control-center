@@ -33,7 +33,13 @@
     const c = new AbortController(), timer = setTimeout(()=>c.abort(),8000);
     try {
       const r=await fetch(url,{signal:c.signal,credentials:"omit",referrerPolicy:"no-referrer"});
-      if(!r.ok) throw Error("HTTP "+r.status);
+      if (!r.ok) {
+  if (r.status === 404 && url === "https://"+goatCode+".goatcounter.com/counter/"+encodeURIComponent("/dcc-site")+".json") {
+    const data = await r.json();
+    if (data.count === "0" && data.count_unique === "0") return data;
+  }
+  throw Error("HTTP "+r.status);
+}
       return await r.json();
     } finally {clearTimeout(timer);}
   }
