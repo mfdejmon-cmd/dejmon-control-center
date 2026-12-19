@@ -1,4 +1,32 @@
-# Dejmon Control Center – 1.0.1 (19. 12. 2026)
+# Dejmon Control Center – 1.0.2 (19. 12. 2026)
+
+## Čeština
+- Nová funkce Nastavení → Zpětná vazba a diagnostika: místní ZIP s úplným náhledem JSON, technickými údaji, omezenou historií událostí a nepovinným popisem.
+- Bez automatického odesílání; uživatel může ZIP ručně přiložit k e-mailu. Vlastní popis před sdílením zkontrolujte.
+- Diagnostický ZIP s popisem úspěšně ověřen v TEST 1 na G15 5530 / Zorin OS 18.2. Finální sestava zachovává funkční kód; 108 automatických testů prošlo.
+- Známý problém: po probuzení/odemčení se na Zorinu okno stále samovolně zobrazuje. Desetisekundová tolerance dočasné ztráty systray problém nevyřešila. Příčina zatím není známá. Na E6410 s dřívější RC1 nastala prodleva obnovení okna; 1.0.2 na E6410 netestována.
+- Chlazení, nezávislá ochranná služba a SMART beze změny oproti 1.0.1; žádné změny BIOSu.
+- Před instalací obnovte automatické chlazení BIOS a ukončete DCC. Ve složce s DEB: `sudo apt install ./dejmon-control-center_1.0.2_all.deb`.
+
+## English
+- New Settings → Feedback and diagnostics feature: local ZIP with full JSON preview, technical data, bounded event history and an optional description.
+- No automatic sending; the user may manually attach the ZIP to an email. Review your description before sharing.
+- The diagnostic ZIP and description were successfully verified in TEST 1 on G15 5530 / Zorin OS 18.2. Final build retains functional code; 108 automated tests passed.
+- Known issue: on Zorin the window still appears unexpectedly after wake/unlock. The ten-second tray registration grace period did not resolve this. Cause unknown. Earlier RC1 on the E6410 showed delayed window restoration; 1.0.2 not tested on E6410.
+- Cooling, independent safety guard and SMART unchanged from 1.0.1; no BIOS changes.
+- Restore automatic BIOS cooling and quit DCC before installation. In the directory containing the DEB: `sudo apt install ./dejmon-control-center_1.0.2_all.deb`.
+
+## Deutsch
+- Neu: Einstellungen → Feedback and diagnostics. Lokales ZIP mit vollständiger JSON-Vorschau, technischen Daten, begrenzten DCC-Ereignissen und optionaler Beschreibung.
+- Kein automatischer Versand; ZIP bei Bedarf selbst per E-Mail anhängen. Eigene Beschreibung vor der Weitergabe prüfen.
+- Diagnose-ZIP mit Beschreibung in TEST 1 am G15 5530 / Zorin OS 18.2 erfolgreich geprüft. Funktionscode unverändert, 108 automatische Tests bestanden.
+- Bekanntes Problem: Nach Aufwachen/Entsperren erscheint das Fenster unter Zorin weiterhin unerwartet. Die Wartezeit von zehn Sekunden hat dies nicht behoben. Ursache unbestätigt. Beim E6410 mit früherer RC1 erschien das Fenster verzögert; 1.0.2 am E6410 ungeprüft.
+- Kühlung, unabhängiger Schutzdienst und SMART bleiben gegenüber 1.0.1 unverändert; keine BIOS-Änderungen.
+- Vor der Installation automatische BIOS-Kühlung wiederherstellen und DCC beenden. Im Verzeichnis der DEB-Datei: `sudo apt install ./dejmon-control-center_1.0.2_all.deb`.
+
+---
+
+## Historie / History – 1.0.1 (19. 12. 2026)
 
 ## Čeština
 - Ruční řízení ventilátorů 5–100 % pro podporovaný Dell G15 5530 (alienware_wmi, podporovaný profil, aktivní místní správce).

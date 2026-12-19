@@ -1,4 +1,4 @@
-# Dejmon Control Center — 1.0.1
+# Dejmon Control Center — 1.0.2
 
 © 2026 Miroslav Fotyi (Dejmon) · ChatGPT · dcc.dejmon@gmail.com
 
@@ -9,7 +9,7 @@ Teploty, otáčky ventilátorů, baterie, systém, disky, SMART na vyžádání,
 Vyžaduje distribuci založenou na Debianu/Ubuntu, Python ≥ 3.10, GTK ≥ 4.8 a závislosti APT. Na stroji s původním G15 programem nejdřív obnovte automatické řízení BIOS a ukončete původní aplikaci. Spouštějte jako běžný uživatel.
 
 ```bash
-sudo apt install ./dejmon-control-center_1.0.1_all.deb
+sudo apt install ./dejmon-control-center_1.0.2_all.deb
 dejmon-control-center
 ```
 
@@ -26,3 +26,7 @@ sudo apt remove dejmon-control-center
 
 ## Stav licence
 DCC nekomerční licence 1.0: bezplatné nekomerční použití a distribuce neupravených kopií se zachováním autorství a licence; distribuce úprav a komerční použití vyžadují písemný souhlas autora. Externí součásti mají vlastní licence. Úplné znění je v LICENSE.md a přehled závislostí v THIRD_PARTY_NOTICES.md. DCC je nezávislý projekt, bez podpory či schválení Dell. Kontakt pro zpětnou vazbu: uveďte model, distribuci, jádro, verzi a popis výsledku; neposílejte hesla ani sériová čísla.
+
+## Zpětná vazba a diagnostika
+V Nastavení zvolte **Zpětná vazba a diagnostika**. Vznikne jednorázový snímek veřejných názvů a modelů hardwaru, systému, teplot, otáček, baterií, počtů disků, stavů služby ochrany, dostupnosti ruční regulace a nejvýše 50 předdefinovaných událostí DCC od spuštění. Bez opakovaného čtení SMART, bez přístupu root a bez změn chlazení. Neexportujeme sériová čísla, IP/MAC adresy, název počítače, uživatelská jména, soukromé cesty, hesla ani syrové systémové logy. Vlastní popis je nepovinný (max. 4 000 znaků); neuvádějte v něm osobní údaje. Zkontrolujte úplný náhled JSON, pak zvolte Uložit ZIP. ZIP obsahuje pouze tento náhled v diagnostics.json. Nic se neodesílá automaticky; případně ručně přiložte ZIP k e-mailu dcc.dejmon@gmail.com. Chybějící údaje jsou označeny null nebo prázdným seznamem.
+Verze 1.0.2 ponechává desetisekundovou toleranci při dočasné ztrátě registrace již skrytého panelu. Obnoví-li se ikona, panel zůstane skrytý; jinak se zobrazí. **Známý problém:** na G15 5530 se Zorin OS 18.2 se panel i nadále samovolně zobrazil po probuzení/odemčení (TEST 1). Příčina ani výskyt na jiných systémech nejsou potvrzeny. Na E6410 / Mint 22.3 ve starším RC1 zůstala ikona v systray, obnovení okna však mělo delší prodlevu. Verze 1.0.2 nebyla na E6410 zkoušena. Diagnostický export TEST 1 na G15 úspěšně vytvořil čitelný ZIP s popisem; finální sestava zachovává funkční kód. Chlazení, ochrana a SMART se proti 1.0.1 nemění. Změny BIOSu nejsou součástí vydání.

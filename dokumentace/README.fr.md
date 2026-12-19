@@ -1,4 +1,4 @@
-# Dejmon Control Center — 1.0.1
+# Dejmon Control Center — 1.0.2
 
 © 2026 Miroslav Fotyi (Dejmon) · ChatGPT · dcc.dejmon@gmail.com
 
@@ -9,7 +9,7 @@ Températures, vitesses des ventilateurs, batterie, système, disques, SMART sur
 Distribution basée sur Debian/Ubuntu, Python ≥ 3.10, GTK ≥ 4.8 et dépendances APT requis. Si l’ancienne application G15 est active, rétablir d’abord le refroidissement automatique du BIOS puis quitter celle-ci. Lancer sans privilèges root.
 
 ```bash
-sudo apt install ./dejmon-control-center_1.0.1_all.deb
+sudo apt install ./dejmon-control-center_1.0.2_all.deb
 dejmon-control-center
 ```
 
@@ -26,3 +26,7 @@ sudo apt remove dejmon-control-center
 
 ## Licence
 DCC Non-commercial License 1.0 : usage non commercial gratuit et redistribution de copies non modifiées avec attribution et licence ; distribution des versions modifiées et usage commercial soumis à autorisation écrite. Les composants externes gardent leurs licences. Voir LICENSE.md et THIRD_PARTY_NOTICES.md. DCC est indépendant et non approuvé par Dell. Retours : modèle, distribution, noyau, version et résultat ; sans mots de passe ni numéros de série.
+
+## Retours et diagnostic
+Dans les paramètres, sélectionner **Feedback and diagnostics**. Un instantané unique contient les noms et modèles publics du matériel, le système, les températures, les vitesses des ventilateurs, les batteries, le nombre de disques, l'état du service de protection, la disponibilité du contrôle manuel et jusqu'à 50 événements DCC prédéfinis depuis le démarrage. Aucun accès SMART supplémentaire, aucun droit root, aucune modification du refroidissement. Les numéros de série, adresses IP/MAC, noms de machine et d'utilisateur, chemins privés, mots de passe et journaux système bruts ne sont pas exportés. La description est facultative (4 000 caractères maximum) ; ne pas saisir de données personnelles. Vérifier l'aperçu JSON complet, puis enregistrer le ZIP. L'archive ne contient que cet aperçu dans diagnostics.json. Aucun envoi automatique ; joindre éventuellement le ZIP soi-même à un courriel à dcc.dejmon@gmail.com. Les valeurs manquantes sont représentées par null ou des listes vides.
+La version 1.0.2 conserve un délai de dix secondes si l'enregistrement de l'icône disparaît momentanément tandis que la fenêtre est masquée. Si l'icône revient, la fenêtre reste masquée ; sinon elle s'affiche. **Problème connu :** sur le G15 5530 avec Zorin OS 18.2, la fenêtre est toujours apparue de manière inattendue après réveil/déverrouillage dans TEST 1. La cause et l'occurrence sur d'autres systèmes ne sont pas établies. Sur le E6410 avec Mint 22.3 et l'ancienne RC1, l'icône est restée dans la zone de notification, mais la restauration de la fenêtre a été retardée. La version 1.0.2 n'a pas été testée sur le E6410. L'export de diagnostic TEST 1 sur le G15 a créé un ZIP lisible avec description ; la version finale conserve le code fonctionnel. Refroidissement, protection et SMART inchangés par rapport à 1.0.1. Aucune modification du BIOS.

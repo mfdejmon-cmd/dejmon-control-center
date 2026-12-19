@@ -1,4 +1,4 @@
-# Dejmon Control Center — 1.0.1
+# Dejmon Control Center — 1.0.2
 
 © 2026 Miroslav Fotyi (Dejmon) · ChatGPT · dcc.dejmon@gmail.com
 
@@ -9,7 +9,7 @@ Temperatures, fan speeds, battery, system information, disks, on-demand SMART, t
 Requires a Debian/Ubuntu-based distribution, Python ≥ 3.10, GTK ≥ 4.8 and APT dependencies. If the original G15 app is running, restore automatic BIOS cooling first and quit the original app. Run as a regular user.
 
 ```bash
-sudo apt install ./dejmon-control-center_1.0.1_all.deb
+sudo apt install ./dejmon-control-center_1.0.2_all.deb
 dejmon-control-center
 ```
 
@@ -26,3 +26,7 @@ sudo apt remove dejmon-control-center
 
 ## License status
 DCC Non-commercial License 1.0: free non-commercial use and redistribution of unmodified copies with attribution and license; distribution of modifications and commercial use require written permission. External components retain their own licenses. See LICENSE.md and THIRD_PARTY_NOTICES.md. DCC is independent and not endorsed by Dell. Feedback: include model, distribution, kernel, version and results; omit passwords and serial numbers.
+
+## Feedback and diagnostics
+In Settings choose **Feedback and diagnostics**. A one-time snapshot includes public hardware names and models, system information, temperatures, fan speeds, batteries, disk counts, guard service state, manual-control availability, and up to 50 predefined DCC events since startup. No additional SMART request, root access or cooling changes. Serial numbers, IP/MAC addresses, hostname, usernames, private paths, passwords and raw system logs are not exported. The optional description is limited to 4,000 characters; do not enter personal information. Review the full JSON preview, then select Save ZIP. The archive contains only that preview in diagnostics.json. Nothing is sent automatically; optionally attach the ZIP to an email to dcc.dejmon@gmail.com yourself. Missing values appear as null or empty lists.
+Version 1.0.2 retains a ten-second grace period for temporary loss of tray registration while the window is hidden. If the icon returns, the window stays hidden; otherwise it is shown. **Known issue:** on the G15 5530 / Zorin OS 18.2, the panel still appeared unexpectedly after wake/unlock in TEST 1. The cause and occurrence on other systems have not been established. On the E6410 / Mint 22.3 with the earlier RC1, the icon stayed in the tray but window restoration was delayed. Version 1.0.2 has not been tested on the E6410. The G15 TEST 1 diagnostic export successfully created a readable ZIP with the description; the final build retains the functional code. Cooling, guard and SMART are unchanged from 1.0.1. No BIOS changes are included.
