@@ -1,3 +1,23 @@
+## 1.0.3 – 2026-12-19
+
+### English
+
+- Fixed system tray behavior after suspend and resume.
+- Fixed diagnostic data preview.
+- Improved diagnostic ZIP export and email preparation.
+- Added optional hostname inclusion.
+- Extended hardware diagnostics.
+- Changed the license to GNU GPL v3 (GPL-3.0-only).
+
+### Česky
+
+- Opraveno chování Systray po uspání a probuzení.
+- Opraven náhled diagnostických údajů.
+- Vylepšen export diagnostiky do ZIP a příprava e-mailu.
+- Přidána možnost zahrnutí názvu počítače.
+- Rozšířena diagnostika hardwaru.
+- Přechod na licenci GNU GPL v3 (GPL-3.0-only).
+
 # Dejmon Control Center – 1.0.2 (19. 12. 2026)
 
 ## Čeština
