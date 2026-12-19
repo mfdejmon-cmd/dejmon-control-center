@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only; Copyright (c) 2026 Miroslav Fotyi (Dejmon) -->
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Dejmon Control Center</vendor>
+  <action id="cz.dejmon.controlcenter.smart-read">
+    <description>Read disk SMART information</description>
+    <description xml:lang="cs">Čtení diagnostiky SMART disku</description>
+    <message>Administrator authentication is required to read SMART information.</message>
+    <message xml:lang="cs">Pro čtení SMART je nutné ověření správce.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/dejmon-control-center/dcc-smart-read</annotate>
+  </action>
+</policyconfig>

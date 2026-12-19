@@ -1,0 +1,66 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (c) 2026 Miroslav Fotyi (Dejmon)
+"""Root-only systemd socket service with independent thermal watchdog."""
+import json
+import os
+import socket
+import struct
+import sys
+from pathlib import Path
+sys.path.insert(0, "/usr/lib/dejmon-control-center")
+from dcc_fan_backend import Guard, Hardware
+
+MARKER = Path("/run/dcc-fan-guard.manual")
+def notify(message):
+    address = os.environ.get("NOTIFY_SOCKET")
+    if address:
+        if address.startswith("@"):
+            address = "\0" + address[1:]
+        with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as s:
+            s.sendto(message.encode(), address)
+
+def main():
+    if os.geteuid() != 0:
+        raise RuntimeError("Root required")
+    guard = Guard(Hardware, MARKER, recovery=lambda: Hardware(recovery=True))
+    if sys.argv[1:] == ["--recover"]:
+        if MARKER.exists():
+            guard.restore()
+        return
+    if len(sys.argv) != 1 or int(os.environ.get("LISTEN_PID", "0")) != os.getpid() or os.environ.get("LISTEN_FDS") != "1":
+        raise RuntimeError("Socket activation required")
+    server = socket.socket(fileno=3)
+    server.settimeout(0.5)
+    notify("READY=1")
+    while True:
+        notify("WATCHDOG=1")
+        try:
+            guard.tick()
+        except Exception as exc:
+            print("Cooling recovery failed; retrying:", exc, file=sys.stderr, flush=True)
+        try:
+            conn, _ = server.accept()
+        except TimeoutError:
+            continue
+        with conn:
+            conn.settimeout(0.5)
+            try:
+                _, peer_uid, _ = struct.unpack("3i", conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+                if peer_uid != 0:
+                    raise RuntimeError("Root socket")
+                with conn.makefile("rb") as f:
+                    data = f.readline(1024)
+                uid, args = json.loads(data)
+                if type(uid) is not int or uid < 0 or not isinstance(args, list) or not all(isinstance(a, str) for a in args):
+                    raise ValueError("Invalid request")
+                response = [True, guard.apply(uid, args)]
+            except Exception as exc:
+                response = [False, str(exc)]
+            try:
+                conn.sendall(json.dumps(response).encode()+b"\n")
+            except OSError:
+                pass
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,36 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (c) 2026 Miroslav Fotyi (Dejmon)
+"""Fixed Polkit endpoint; never executes a user-supplied command."""
+import json
+import os
+import socket
+import subprocess
+import sys
+sys.path.insert(0, "/usr/lib/dejmon-control-center")
+from dcc_fan_backend import Hardware, request
+
+def main():
+    if os.geteuid() != 0:
+        raise RuntimeError("Administrator authorization required")
+    op, _, _ = request(sys.argv[1:])
+    uid = int(os.environ.get("PKEXEC_UID", "0"))
+    if uid < 0:
+        raise ValueError("Invalid UID")
+    Hardware(recovery=op == "bios")
+    subprocess.run(["/usr/bin/systemctl", "start", "dcc-fan-guard.socket"],
+                   check=True, timeout=4, stdin=subprocess.DEVNULL)
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+        s.settimeout(4)
+        s.connect("/run/dcc-fan-guard.sock")
+        s.sendall(json.dumps([uid, sys.argv[1:]], separators=(",", ":")).encode()+b"\n")
+        with s.makefile("rb") as f:
+            reply = json.loads(f.readline(4096))
+        if reply[0] is not True:
+            raise RuntimeError(reply[1])
+        print(reply[1])
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        sys.exit(str(exc))

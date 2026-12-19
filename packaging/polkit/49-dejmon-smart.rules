@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (c) 2026 Miroslav Fotyi (Dejmon)
+// Only the fixed, separately validated SMART reader, only local active sudo users.
+polkit.addRule(function(action, subject) {
+    if (action.id === "cz.dejmon.controlcenter.smart-read" &&
+        action.lookup("program") === "/usr/lib/dejmon-control-center/dcc-smart-read" &&
+        subject.local === true && subject.active === true &&
+        subject.isInGroup("sudo")) {
+        return polkit.Result.YES;
+    }
+});

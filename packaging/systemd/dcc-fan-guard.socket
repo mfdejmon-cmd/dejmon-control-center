@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (c) 2026 Miroslav Fotyi (Dejmon)
+[Unit]
+Description=DCC privileged cooling control socket
+
+[Socket]
+ListenStream=/run/dcc-fan-guard.sock
+SocketMode=0600
+RemoveOnStop=yes

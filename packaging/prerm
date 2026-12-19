@@ -1,0 +1,10 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (c) 2026 Miroslav Fotyi (Dejmon)
+set -e
+if [ -d /run/systemd/system ]; then
+    systemctl stop dcc-fan-guard.socket dcc-fan-guard.service
+    if [ -e /run/dcc-fan-guard.manual ]; then
+        /usr/lib/dejmon-control-center/dcc-fan-guard --recover
+    fi
+fi

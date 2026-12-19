@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (c) 2026 Miroslav Fotyi (Dejmon)
+polkit.addRule(function(action, subject) {
+    if (action.id === "cz.dejmon.controlcenter.fan-control" &&
+        action.lookup("program") === "/usr/lib/dejmon-control-center/dcc-fan-control" &&
+        subject.local === true && subject.active === true &&
+        subject.isInGroup("sudo")) {
+        return polkit.Result.YES;
+    }
+});

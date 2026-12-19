@@ -1,0 +1,17 @@
+Package: dejmon-control-center
+Version: 1.0.3
+Architecture: all
+Maintainer: Miroslav Fotyi (Dejmon) <dcc.dejmon@gmail.com>
+Section: utils
+Priority: optional
+Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-4.0 (>= 4.8), gir1.2-graphene-1.0, pciutils, util-linux, xdg-utils, xdg-user-dirs, smartmontools, pkexec, polkitd, systemd
+Recommends: wmctrl, sudo
+Suggests: dmidecode, flatpak
+Description: Dejmon Control Center - hardware monitoring and supported manual cooling
+ Linux hardware monitoring, temperatures, fan speeds, batteries, storage
+ diagnostics and desktop tool launcher. Czech and English interface.
+ Manual fan requests on supported Dell G15 5530 only, with an independent
+ safety service. Supplies a limited
+ read-only SMART helper authorized by a specific polkit action.
+ Local identified diagnostic ZIP export and optional email draft; no automatic sending.
+ No automatic startup configuration or sudoers rules are installed.

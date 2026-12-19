@@ -1,6 +1,6 @@
 # Externí součásti / Third-party notices
 
-DCC's own non-commercial license does not apply to third-party components. The DEB contains Python application code, its own limited SMART helper, launch/configuration files, documentation and artwork; it does not bundle the external programs or shared libraries listed below. APT installs dependencies separately. The application uses system Python and dynamically loaded GI libraries; compatible modified libraries can be substituted. See LICENSE.md for the LGPL and statutory exceptions.
+DCC's GPL-3.0-only license does not apply to third-party components. The DEB contains Python application code, its own limited SMART helper, launch/configuration files, documentation and artwork; it does not bundle the external programs or shared libraries listed below. APT installs dependencies separately. The application uses system Python and dynamically loaded GI libraries; compatible modified libraries can be substituted. See COPYING and LGPL-2.1.txt; third-party terms remain unchanged.
 
 | System component | Upstream license overview |
 | --- | --- |
@@ -16,6 +16,6 @@ DCC's own non-commercial license does not apply to third-party components. The D
 | xdg-utils, xdg-user-dirs | See package copyright notices — https://www.freedesktop.org/ |
 | wmctrl, sudo, dmidecode, flatpak, apt | Separate system tools with their own licenses; see installed package notices. |
 
-Exact license terms and copyright notices for the installed versions are supplied by their respective distribution packages in /usr/share/doc/<package>/copyright. A copy of LGPL 2.1 accompanies DCC (LGPL-2.1.txt). The external component source code is available from the upstream projects and distribution source packages. DCC does not impose its non-commercial terms on those components. The table is an overview, not a replacement for their complete licenses and file-specific notices.
+Exact license terms and copyright notices for the installed versions are supplied by their respective distribution packages in /usr/share/doc/<package>/copyright. A copy of LGPL 2.1 accompanies DCC (LGPL-2.1.txt). The external component source code is available from the upstream projects and distribution source packages. DCC does not change the licenses of those separately installed components. The table is an overview, not a replacement for their complete licenses and file-specific notices.
 
 DCC is independent of Dell. Product and distribution names identify hardware/software compatibility, not sponsorship. Historical screenshots show the earlier development interface.

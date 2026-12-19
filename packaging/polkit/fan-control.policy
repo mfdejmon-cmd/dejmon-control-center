@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only; Copyright (c) 2026 Miroslav Fotyi (Dejmon) -->
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Dejmon Control Center</vendor>
+  <action id="cz.dejmon.controlcenter.fan-control">
+    <description>Control supported Dell G15 cooling</description>
+    <description xml:lang="cs">Řízení chlazení podporovaného Dell G15</description>
+    <message>Only an active local administrator may control cooling.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>no</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/dejmon-control-center/dcc-fan-control</annotate>
+  </action>
+</policyconfig>

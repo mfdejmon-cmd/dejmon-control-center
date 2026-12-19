@@ -1,0 +1,12 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (c) 2026 Miroslav Fotyi (Dejmon)
+if [ "$#" -eq 1 ] && [ "$1" = "--version" ]; then
+    printf '%s\n' 'Dejmon Control Center 1.0.3'
+    exit 0
+fi
+if [ "$(/usr/bin/id -u)" -eq 0 ]; then
+    printf '%s\n' 'Grafický panel nespouštějte jako root. Do not run the GUI as root.' >&2
+    exit 1
+fi
+exec /usr/bin/python3 /usr/lib/dejmon-control-center/control_center.py "$@"

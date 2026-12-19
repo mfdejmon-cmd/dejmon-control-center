@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: GPL-3.0-only
+class TrayVisibility:
+    """Hide only after registration; tolerate transient host loss while hidden."""
+    LOSS_GRACE_MS = 10000
+
+    def __init__(self, show_window, hide_windows, update_button, record=lambda _: None, restore_minimized=None):
+        self.show_window = show_window
+        self.hide_windows = hide_windows
+        self.update_button = update_button
+        self.record = record
+        self.restore_minimized = restore_minimized
+        self.ready = False
+        self.hidden = False
+        self.waiting = False
+        self.timer = 0
+        self.loss_timer = 0
+        self.stopped = False
+
+    def start(self, minimized):
+        if minimized:
+            self.waiting = True
+            self.timer = GLib.timeout_add(4500, self._timeout)
+            if self.ready:
+                self.changed(True)
+        else:
+            self.show("startup")
+
+    def _cancel_wait(self):
+        if self.timer:
+            GLib.source_remove(self.timer)
+            self.timer = 0
+        self.waiting = False
+
+    def _cancel_loss(self):
+        if self.loss_timer:
+            GLib.source_remove(self.loss_timer)
+            self.loss_timer = 0
+
+    def _timeout(self):
+        self.timer = 0
+        if self.waiting and not self.stopped:
+            self.show("startup")
+        return False
+
+    def _loss_timeout(self):
+        self.loss_timer = 0
+        if not self.stopped and self.hidden and not self.ready:
+            self.record("tray_grace_expired")
+            # An unavailable tray should not leave the application inaccessible,
+            # but losing the host must not request foreground activation.
+            self.hidden = False
+            try:
+                restored = self.restore_minimized is not None and self.restore_minimized()
+            except Exception:
+                restored = False
+            if restored:
+                self.record("tray_fallback_minimized")
+            else:
+                self.record("tray_fallback_failed")
+                self.show("manual")
+        return False
+
+    def show(self, reason="manual"):
+        if self.stopped:
+            return
+        self._cancel_wait()
+        self._cancel_loss()
+        self.hidden = False
+        self.record("tray_show_requested")
+        if reason in {"manual", "startup", "icon", "activation", "notice", "guard"}:
+            self.record("tray_show_" + reason)
+        self.show_window()
+
+    def hide(self):
+        if self.stopped:
+            return
+        if not self.ready:
+            self.show()
+            return
+        self._cancel_wait()
+        self._cancel_loss()
+        self.hidden = bool(self.hide_windows())
+        if self.hidden:
+            self.record("tray_hidden")
+
+    def changed(self, ready):
+        if self.stopped:
+            return
+        self.ready = ready
+        self.update_button(ready)
+        self.record("tray_ready" if ready else "tray_unavailable")
+        if ready:
+            if self.loss_timer:
+                self.record("tray_grace_recovered")
+            self._cancel_loss()
+            if self.waiting:
+                self.hide()
+        elif self.hidden and not self.loss_timer:
+            self.record("tray_grace_started")
+            self.loss_timer = GLib.timeout_add(self.LOSS_GRACE_MS, self._loss_timeout)
+
+    def stop(self):
+        self.stopped = True
+        self._cancel_wait()
+        self._cancel_loss()

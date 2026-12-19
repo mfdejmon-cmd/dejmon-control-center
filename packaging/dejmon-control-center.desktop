@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (c) 2026 Miroslav Fotyi (Dejmon)
+[Desktop Entry]
+Type=Application
+Name=Dejmon Control Center
+Comment=Hardware monitoring and diagnostics
+Comment[cs]=Sledování hardwaru a diagnostika
+Exec=/usr/bin/dejmon-control-center
+TryExec=/usr/bin/dejmon-control-center
+Icon=dejmon-control-center
+Terminal=false
+StartupWMClass=cz.g15.controlcenter
+Categories=System;
+StartupNotify=true
+Actions=Minimized;
+
+[Desktop Action Minimized]
+Name=Start in notification area
+Name[cs]=Spustit v oznamovací oblasti
+Exec=/usr/bin/dejmon-control-center --minimized

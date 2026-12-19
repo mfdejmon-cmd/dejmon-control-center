@@ -1,0 +1,65 @@
+        # SPDX-License-Identifier: GPL-3.0-only
+        def execute_helper(script, argument=None):
+            # Private fixed endpoint, no legacy sudoers or user-controlled path.
+            if script not in ("manual", "bios", "set", "heartbeat"):
+                return False, "Invalid fan operation"
+            args = ["/usr/bin/pkexec", "--disable-internal-agent",
+                    "/usr/lib/dejmon-control-center/dcc-fan-control", script, fan_token]
+            if script == "set":
+                args.append(str(argument))
+            try:
+                result = subprocess.run(args, capture_output=True, text=True, timeout=9)
+                return result.returncode == 0, (result.stderr.strip() or result.stdout.strip())
+            except (OSError, subprocess.TimeoutExpired) as exc:
+                return False, str(exc)
+
+        def start_fan_job(kind, value=None, reason=""):
+            nonlocal fan_job_running
+            if fan_job_running or not manual_supported:
+                return
+            fan_job_running = True
+            fan_switch.set_sensitive(False)
+            for btn in manual_controls:
+                btn.set_sensitive(False)
+            show_fan_feedback("Nastavuji chlazení…" if kind != "guard" else
+                              f"Ochrana chlazení: {reason}. Přepínám na BIOS.")
+
+            def worker():
+                try:
+                    if kind == "percent":
+                        ok, message = execute_helper("set", percent_to_boost(value))
+                    else:
+                        ok, message = execute_helper("manual" if kind == "mode" and value else "bios")
+                    actual = actual_manual_mode()
+                    verified_percent = read_current_boost() if actual is True else None
+                except Exception as exc:
+                    ok, message, actual, verified_percent = False, str(exc), None, None
+                GLib.idle_add(finished, ok, message, actual, verified_percent)
+
+            def finished(ok, message, actual, verified_percent):
+                nonlocal fan_job_running, applied_percent, fan_owned
+                fan_job_running = False
+                if kind == "mode" and value:
+                    fan_owned = bool(ok and actual is True)
+                elif kind in ("mode", "guard") or not ok or actual is not True:
+                    fan_owned = False
+                update_mode_display(actual)
+                fan_switch.set_sensitive(manual_supported and actual is not None)
+                if kind == "guard":
+                    show_fan_feedback("Ochrana chlazení: " + reason + (". BIOS převzal řízení." if actual is False else ". BIOS nepotvrzen. Pozastavte zátěž! " + message))
+                elif kind == "percent":
+                    if ok and actual is True and verified_percent == value:
+                        applied_percent = value
+                        set_preset_highlight(value)
+                        show_fan_feedback(f"Nastaven požadavek {value} % · boost {percent_to_boost(value)} pro oba ventilátory.", True)
+                    else:
+                        show_fan_feedback("Požadavek nelze ověřit nebo nastavení selhalo: " + message)
+                elif ok and actual is value:
+                    show_fan_feedback("Ruční řízení aktivní." if value else "Automatické řízení BIOS aktivní.", True)
+                else:
+                    show_fan_feedback("Změnu režimu nelze ověřit: " + message)
+                if fans_window.get_visible():
+                    refresh_fans()
+                return False
+
+            threading.Thread(target=worker, daemon=True).start()

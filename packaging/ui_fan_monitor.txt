@@ -1,0 +1,40 @@
+        # SPDX-License-Identifier: GPL-3.0-only
+        heartbeat_running = False
+        def keepalive():
+            nonlocal heartbeat_running
+            if heartbeat_running:
+                return
+            heartbeat_running = True
+            def worker():
+                ok, message = execute_helper("heartbeat")
+                GLib.idle_add(done, ok, message)
+            def done(ok, message):
+                nonlocal heartbeat_running
+                heartbeat_running = False
+                # UI state may have changed while the keepalive was in flight.
+                if not ok and fan_owned and not fan_job_running and actual_manual_mode() is True:
+                    request_guard(message or "spojení s ochranou chlazení se nezdařilo")
+                return False
+            threading.Thread(target=worker, daemon=True).start()
+
+        def monitor_thermal_protection():
+            nonlocal fan_owned, guard_warning
+            if not manual_supported or fan_job_running:
+                return True
+            mode = actual_manual_mode()
+            if fan_owned and mode is not True:
+                fan_owned = False
+                update_mode_display(mode)
+                fan_switch.set_sensitive(mode is not None)
+                show_fan_feedback("Ruční řízení ukončila ochrana chlazení nebo změna profilu.")
+                return True
+            if mode != fan_switch.get_active() or not fan_switch.get_sensitive():
+                update_mode_display(mode)
+                fan_switch.set_sensitive(mode is not None)
+            if fan_owned:
+                danger = thermal_hazard()
+                if danger:
+                    request_guard(danger)
+                else:
+                    keepalive()
+            return True
