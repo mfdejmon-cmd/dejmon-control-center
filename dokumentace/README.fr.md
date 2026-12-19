@@ -1,4 +1,4 @@
-# Dejmon Control Center — 1.0.2
+# Dejmon Control Center — 1.0.3
 
 © 2026 Miroslav Fotyi (Dejmon) · ChatGPT · dcc.dejmon@gmail.com
 
@@ -9,7 +9,7 @@ Températures, vitesses des ventilateurs, batterie, système, disques, SMART sur
 Distribution basée sur Debian/Ubuntu, Python ≥ 3.10, GTK ≥ 4.8 et dépendances APT requis. Si l’ancienne application G15 est active, rétablir d’abord le refroidissement automatique du BIOS puis quitter celle-ci. Lancer sans privilèges root.
 
 ```bash
-sudo apt install ./dejmon-control-center_1.0.2_all.deb
+sudo apt install ./dejmon-control-center_1.0.3_all.deb
 dejmon-control-center
 ```
 
@@ -25,8 +25,12 @@ sudo apt remove dejmon-control-center
 ```
 
 ## Licence
-DCC Non-commercial License 1.0 : usage non commercial gratuit et redistribution de copies non modifiées avec attribution et licence ; distribution des versions modifiées et usage commercial soumis à autorisation écrite. Les composants externes gardent leurs licences. Voir LICENSE.md et THIRD_PARTY_NOTICES.md. DCC est indépendant et non approuvé par Dell. Retours : modèle, distribution, noyau, version et résultat ; sans mots de passe ni numéros de série.
+GNU GPL v3.0 (GPL-3.0-only) : logiciel libre, y compris usage commercial, modification et redistribution selon la GPL v3. Licence complète dans COPYING ; les composants externes conservent leurs licences (THIRD_PARTY_NOTICES.md). Auteur Miroslav Fotyi (Dejmon), développé avec l’aide de ChatGPT. Indépendant de Dell.
 
 ## Retours et diagnostic
-Dans les paramètres, sélectionner **Feedback and diagnostics**. Un instantané unique contient les noms et modèles publics du matériel, le système, les températures, les vitesses des ventilateurs, les batteries, le nombre de disques, l'état du service de protection, la disponibilité du contrôle manuel et jusqu'à 50 événements DCC prédéfinis depuis le démarrage. Aucun accès SMART supplémentaire, aucun droit root, aucune modification du refroidissement. Les numéros de série, adresses IP/MAC, noms de machine et d'utilisateur, chemins privés, mots de passe et journaux système bruts ne sont pas exportés. La description est facultative (4 000 caractères maximum) ; ne pas saisir de données personnelles. Vérifier l'aperçu JSON complet, puis enregistrer le ZIP. L'archive ne contient que cet aperçu dans diagnostics.json. Aucun envoi automatique ; joindre éventuellement le ZIP soi-même à un courriel à dcc.dejmon@gmail.com. Les valeurs manquantes sont représentées par null ou des listes vides.
-La version 1.0.2 conserve un délai de dix secondes si l'enregistrement de l'icône disparaît momentanément tandis que la fenêtre est masquée. Si l'icône revient, la fenêtre reste masquée ; sinon elle s'affiche. **Problème connu :** sur le G15 5530 avec Zorin OS 18.2, la fenêtre est toujours apparue de manière inattendue après réveil/déverrouillage dans TEST 1. La cause et l'occurrence sur d'autres systèmes ne sont pas établies. Sur le E6410 avec Mint 22.3 et l'ancienne RC1, l'icône est restée dans la zone de notification, mais la restauration de la fenêtre a été retardée. La version 1.0.2 n'a pas été testée sur le E6410. L'export de diagnostic TEST 1 sur le G15 a créé un ZIP lisible avec description ; la version finale conserve le code fonctionnel. Refroidissement, protection et SMART inchangés par rapport à 1.0.1. Aucune modification du BIOS.
+Dans les paramètres, sélectionner **Feedback and diagnostics**. Vérifier l’aperçu complet avant le partage. Le ZIP contient uniquement diagnostics.json : informations publiques sur le matériel et le système, températures, batteries, nombre de disques, refroidissement, jusqu’à 50 événements DCC prédéfinis et description facultative (4 000 caractères maximum). Nouveautés : identifiant aléatoire persistant du profil DCC, identifiant aléatoire du rapport, modèle et horodatage avec décalage UTC. Le nom de l’ordinateur est facultatif (désactivé par défaut ; il peut contenir des données personnelles). Le nom du ZIP et l’objet sont générés automatiquement. Choisir **Save ZIP…** ou **Prepare email…**, enregistrer la pièce jointe et vérifier le brouillon, son destinataire et la pièce jointe. Si le client de messagerie ne la reprend pas, joindre manuellement le ZIP enregistré à un courriel à dcc.dejmon@gmail.com. DCC n’envoie rien lui-même. Aucun numéro de série, adresse IP/MAC, mot de passe, journal système brut, accès SMART supplémentaire, privilège root ou changement du refroidissement. Les données manquantes sont null ou des listes vides.
+1.0.3 conserve les boutons compacts et le brouillon de courriel de TEST 1. Diagnostic (schéma 3) : données de batterie, modèles et tailles des disques, SMART lu manuellement auparavant, noms des cartes graphiques et horodatage des 50 derniers événements. La santé de la batterie estime la capacité pleine par rapport à la capacité nominale, pas le niveau de charge. SMART inclut l’heure de mesure ; aucune nouvelle requête.
+
+La perte de l’icône conserve un délai de dix secondes. Si elle revient, la fenêtre reste masquée. Si la perte persiste, 1.0.3 demande une fenêtre réduite dans la barre des tâches sans appeler present() ; si la restauration échoue, la fenêtre s’affiche pour garder DCC accessible. Le comportement dépend du gestionnaire de fenêtres ; le problème après déverrouillage de Zorin reste à vérifier en pratique. La cause initiale n’est pas confirmée. L’affichage manuel et les alertes de protection restent disponibles. Refroidissement, protection, autorisation SMART et BIOS restent inchangés.
+
+**Prepare email…** ouvre un brouillon et réutilise le ZIP enregistré s’il est inchangé. Vérifier le destinataire et la pièce jointe, puis envoyer manuellement. Le lancement ne confirme pas la livraison.

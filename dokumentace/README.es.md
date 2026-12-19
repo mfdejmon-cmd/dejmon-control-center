@@ -1,4 +1,4 @@
-# Dejmon Control Center — 1.0.2
+# Dejmon Control Center — 1.0.3
 
 © 2026 Miroslav Fotyi (Dejmon) · ChatGPT · dcc.dejmon@gmail.com
 
@@ -9,7 +9,7 @@ Temperaturas, velocidad de ventiladores, batería, sistema, discos, SMART a peti
 Requiere distribución basada en Debian/Ubuntu, Python ≥ 3.10, GTK ≥ 4.8 y dependencias APT. Si se ejecuta la aplicación G15 original, restablezca primero la refrigeración automática del BIOS y ciérrela. Ejecute como usuario normal.
 
 ```bash
-sudo apt install ./dejmon-control-center_1.0.2_all.deb
+sudo apt install ./dejmon-control-center_1.0.3_all.deb
 dejmon-control-center
 ```
 
@@ -25,8 +25,12 @@ sudo apt remove dejmon-control-center
 ```
 
 ## Licencia
-DCC Non-commercial License 1.0: uso no comercial gratuito y redistribución de copias sin modificar con atribución y licencia; distribución de modificaciones y uso comercial requieren autorización escrita. Los componentes externos conservan sus licencias. Véanse LICENSE.md y THIRD_PARTY_NOTICES.md. DCC es independiente y no está avalado por Dell. Comentarios: modelo, distribución, núcleo, versión y resultado; no envíe contraseñas ni números de serie.
+GNU GPL v3.0 (GPL-3.0-only): software libre, incluido el uso comercial, modificación y distribución según GPL v3. Licencia completa en COPYING; los componentes externos conservan sus licencias (THIRD_PARTY_NOTICES.md). Autor Miroslav Fotyi (Dejmon), desarrollado con ayuda de ChatGPT. Independiente de Dell.
 
 ## Comentarios y diagnóstico
-En Ajustes, elija **Feedback and diagnostics**. La captura puntual incluye nombres y modelos públicos de hardware, sistema, temperaturas, velocidades de ventiladores, baterías, número de discos, estado del servicio de protección, disponibilidad del control manual y hasta 50 eventos DCC predefinidos desde el inicio. No realiza solicitudes SMART adicionales ni requiere privilegios de root ni cambia la refrigeración. No exporta números de serie, direcciones IP/MAC, nombres de equipo o usuario, rutas privadas, contraseñas ni registros brutos del sistema. La descripción opcional admite hasta 4000 caracteres; no incluya datos personales. Revise la vista previa JSON completa y guarde el ZIP. El archivo contiene únicamente esa vista en diagnostics.json. No se envía nada automáticamente; puede adjuntar el ZIP manualmente a un correo a dcc.dejmon@gmail.com. Los valores ausentes aparecen como null o listas vacías.
-La versión 1.0.2 conserva un plazo de diez segundos si se pierde temporalmente el registro de la bandeja mientras la ventana está oculta. Si vuelve el icono, la ventana sigue oculta; si no, se muestra. **Problema conocido:** en el G15 5530 con Zorin OS 18.2, la ventana siguió apareciendo inesperadamente tras reactivar o desbloquear la pantalla en TEST 1. No se han confirmado la causa ni su aparición en otros sistemas. En el E6410 con Mint 22.3 y la antigua RC1, el icono permaneció en la bandeja, pero la restauración de la ventana se retrasó. La versión 1.0.2 no se ha probado en el E6410. La exportación de diagnóstico TEST 1 del G15 creó un ZIP legible con descripción; la versión final conserva el código funcional. La refrigeración, la protección y SMART no cambian respecto a 1.0.1. No se modifica la BIOS.
+En Ajustes, elija **Feedback and diagnostics**. Revise la vista previa completa antes de compartir. El ZIP contiene únicamente diagnostics.json con datos públicos del hardware y sistema, temperaturas, baterías, número de discos, refrigeración, hasta 50 eventos DCC predefinidos y descripción opcional (máx. 4000 caracteres). Novedades: ID aleatorio persistente del perfil DCC, ID aleatorio del informe, modelo y fecha y hora con desfase UTC. El nombre del equipo es opcional (desactivado por defecto; puede contener datos personales). El nombre del ZIP y el asunto se generan automáticamente. Elija **Save ZIP…** o **Prepare email…**, guarde el adjunto y compruebe el borrador, destinatario y adjunto. Si el cliente de correo no incorpora el adjunto, adjunte manualmente el ZIP guardado a un mensaje a dcc.dejmon@gmail.com. DCC no envía nada por sí solo. Sin números de serie, direcciones IP/MAC, contraseñas, registros brutos ni nuevas consultas SMART, acceso root o cambios de refrigeración. Los datos ausentes son null o listas vacías.
+1.0.3 conserva los botones compactos y el borrador de correo de TEST 1. Diagnóstico (esquema 3): datos de batería, modelos y tamaños de discos, SMART leído manualmente antes, nombres de gráficas y marcas temporales de los últimos 50 eventos. La salud de batería estima la capacidad completa respecto a la de diseño, no la carga actual. SMART incluye la hora de lectura; no hay una nueva consulta.
+
+La pérdida del icono mantiene diez segundos de margen. Si vuelve, la ventana sigue oculta. Si la pérdida persiste, 1.0.3 solicita una ventana minimizada en la barra de tareas sin llamar a present(); si falla la restauración, muestra la ventana para mantener DCC accesible. Depende del gestor de ventanas; la aparición inesperada tras desbloquear Zorin aún no se ha verificado en la práctica. La causa original no está confirmada. Se conservan la apertura manual y las alertas de protección. Refrigeración, protección, autorización SMART y BIOS no cambian.
+
+**Prepare email…** abre un borrador y reutiliza un ZIP guardado sin cambios. Compruebe destinatario y adjunto y envíe manualmente. El inicio no confirma la entrega.

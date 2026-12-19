@@ -1,4 +1,4 @@
-# Dejmon Control Center — 1.0.2
+# Dejmon Control Center — 1.0.3
 
 © 2026 Miroslav Fotyi (Dejmon) · ChatGPT · dcc.dejmon@gmail.com
 
@@ -9,7 +9,7 @@ Temperatures, fan speeds, battery, system information, disks, on-demand SMART, t
 Requires a Debian/Ubuntu-based distribution, Python ≥ 3.10, GTK ≥ 4.8 and APT dependencies. If the original G15 app is running, restore automatic BIOS cooling first and quit the original app. Run as a regular user.
 
 ```bash
-sudo apt install ./dejmon-control-center_1.0.2_all.deb
+sudo apt install ./dejmon-control-center_1.0.3_all.deb
 dejmon-control-center
 ```
 
@@ -25,8 +25,12 @@ sudo apt remove dejmon-control-center
 ```
 
 ## License status
-DCC Non-commercial License 1.0: free non-commercial use and redistribution of unmodified copies with attribution and license; distribution of modifications and commercial use require written permission. External components retain their own licenses. See LICENSE.md and THIRD_PARTY_NOTICES.md. DCC is independent and not endorsed by Dell. Feedback: include model, distribution, kernel, version and results; omit passwords and serial numbers.
+GNU GPL v3.0 (GPL-3.0-only): free software, including commercial use, modification and distribution under GPL v3. The full license is in COPYING; external components retain their own licenses (THIRD_PARTY_NOTICES.md). Author Miroslav Fotyi (Dejmon), developed with assistance from ChatGPT. Independent of Dell.
 
 ## Feedback and diagnostics
-In Settings choose **Feedback and diagnostics**. A one-time snapshot includes public hardware names and models, system information, temperatures, fan speeds, batteries, disk counts, guard service state, manual-control availability, and up to 50 predefined DCC events since startup. No additional SMART request, root access or cooling changes. Serial numbers, IP/MAC addresses, hostname, usernames, private paths, passwords and raw system logs are not exported. The optional description is limited to 4,000 characters; do not enter personal information. Review the full JSON preview, then select Save ZIP. The archive contains only that preview in diagnostics.json. Nothing is sent automatically; optionally attach the ZIP to an email to dcc.dejmon@gmail.com yourself. Missing values appear as null or empty lists.
-Version 1.0.2 retains a ten-second grace period for temporary loss of tray registration while the window is hidden. If the icon returns, the window stays hidden; otherwise it is shown. **Known issue:** on the G15 5530 / Zorin OS 18.2, the panel still appeared unexpectedly after wake/unlock in TEST 1. The cause and occurrence on other systems have not been established. On the E6410 / Mint 22.3 with the earlier RC1, the icon stayed in the tray but window restoration was delayed. Version 1.0.2 has not been tested on the E6410. The G15 TEST 1 diagnostic export successfully created a readable ZIP with the description; the final build retains the functional code. Cooling, guard and SMART are unchanged from 1.0.1. No BIOS changes are included.
+In Settings choose **Feedback and diagnostics**. Review the full preview before sharing. The ZIP only contains diagnostics.json: available public hardware and system details, temperatures, batteries, disk counts, cooling state, up to 50 predefined DCC events and an optional description (max. 4,000 characters). It now includes a persistent random DCC profile ID, random report ID, computer model and timestamp with UTC offset. Hostname is optional (off by default; may contain personal information). The ZIP name and email subject are generated automatically. Choose **Save ZIP…** or **Prepare email…**, save the attachment, and check the opened draft, recipient and attachment. If your mail client does not accept the attachment, attach the saved ZIP manually to an email to dcc.dejmon@gmail.com; DCC never sends it itself. No serial numbers, IP/MAC addresses, passwords or raw system logs are read. No additional SMART request, root or cooling changes. Missing data are null or empty lists.
+1.0.3 retains compact tool tiles and email drafting from TEST 1. Diagnostics (schema 3) adds battery data, disk models and sizes, previously requested SMART readings, graphics names and timestamps for the last 50 events. Battery health estimates full versus design capacity, not charge level. SMART includes the reading time; no new query is made.
+
+A lost tray icon still has a ten-second grace period. If it returns, the window stays hidden. On persistent loss, 1.0.3 requests a minimized taskbar window without calling present(); if restoration fails, the window is shown to keep DCC accessible. Window manager behavior may vary; the unexpected window after unlock on Zorin has not yet been practically verified. The original cause is unconfirmed. Manual display and protective alerts remain available. Cooling, guard, SMART authorization and BIOS are unchanged.
+
+**Prepare email…** opens a draft; if you already saved an unchanged ZIP, it reuses the attachment. Check the recipient and attachment, then send manually. Launch status is not delivery confirmation.
