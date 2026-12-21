@@ -1,29 +1,30 @@
-# Dejmon Control Center (DCC) 1.0.3
+# Dejmon Control Center (DCC) 1.0.5
+**Miroslav Fotyi (Dejmon)** · Vývoj ve spolupráci s ChatGPT / Developed with ChatGPT.
 
-Native Linux hardware monitoring, temperatures, batteries, storage/SMART, desktop tools and supported fan control. Czech and English interface.
+Nezávislý nástroj pro sledování hardwaru a podporované řízení chlazení v Linuxu / Independent Linux hardware monitoring and supported cooling control.
 
-Copyright © 2026 Miroslav Fotyi (Dejmon) — developed with assistance from ChatGPT.
-Free software: GNU GPL version 3 only (GPL-3.0-only). See [COPYING](COPYING), [LICENSE.md](LICENSE.md), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- [Web V12](index.html)
+- [Stáhnout / Download 1.0.5 DEB](https://github.com/mfdejmon-cmd/dejmon-control-center/releases/download/v1.0.5/dejmon-control-center_1.0.5_all.deb)
+- [Zdrojové kódy / Corresponding source ZIP](https://github.com/mfdejmon-cmd/dejmon-control-center/releases/download/v1.0.5/dejmon-control-center_1.0.5-zdrojove-kody.zip)
+- [SHA256SUMS](SHA256SUMS)
+- [Všechna vydání / All releases](https://github.com/mfdejmon-cmd/dejmon-control-center/releases)
+- [Změny / Release notes](CHANGELOG.md)
 
-## Installation / Instalace
-On Linux Mint or another supported Debian/Ubuntu-based distribution, restore automatic BIOS cooling and quit any older DCC before updating. Install the matching local DEB:
-```sh
-sudo apt install ./dejmon-control-center_1.0.3_all.deb
-dejmon-control-center
-```
-Run DCC as an ordinary user. Hardware support and safety limitations: see the documentation.
+## Dokumentace / Documentation
+- [Čeština](dokumentace/README.cs.md) · [Licence](dokumentace/LICENSE.cs.md) · [Externí součásti](dokumentace/THIRD_PARTY_NOTICES.cs.md)
+- [English](dokumentace/README.en.md) · [License](dokumentace/LICENSE.en.md) · [Third-party notices](dokumentace/THIRD_PARTY_NOTICES.en.md)
+- [Deutsch](dokumentace/README.de.md) · [Lizenz](dokumentace/LICENSE.de.md) · [Drittkomponenten](dokumentace/THIRD_PARTY_NOTICES.de.md)
+- [Español](dokumentace/README.es.md) · [Licencia](dokumentace/LICENSE.es.md) · [Componentes de terceros](dokumentace/THIRD_PARTY_NOTICES.es.md)
+- [Français](dokumentace/README.fr.md) · [Licence](dokumentace/LICENSE.fr.md) · [Composants tiers](dokumentace/THIRD_PARTY_NOTICES.fr.md)
 
-[Czech](documentation/README.cs.md) · [English](documentation/README.en.md) · [German](documentation/README.de.md) · [French](documentation/README.fr.md) · [Spanish](documentation/README.es.md)
+## Novinky / What's new
+**CS:** Volitelná obnova ručního požadavku po restartu až po přihlášení, čitelnější přepínač, diagnostika s volitelným názvem počítače v názvu ZIP a předmětu e-mailu, vylepšená metadata licence a dokumentace v pěti jazycích. Nezávislá ochrana chlazení zůstává; aktualizace BIOSu není součástí. E-mail se neodesílá automaticky. Dne 21. 12. 2026 byla ověřena obnova 25 % a doručení e-mailu na G15 v předchůdci 1.0.5; 70 automatických testů finální verze prošlo. Nouzové scénáře byly simulovány, nikoli fyzicky testovány. Obrázky na webu pocházejí ze starších verzí.
 
-## Build from corresponding source
-Extract this archive into a directory named e.g. dcc-source. With Python 3.10+ and dpkg-deb available:
-```sh
-python3 build.py
-python3 -m unittest discover -s tests -p 'test_*.py'
-python3 tests/check-package.py
-node tests/check-policy.js
-```
-By default, the DEB is written in the parent directory. The generator produces the application source from the original Python panel and the packaging templates. The legacy installers in this archive are historical test fixtures; do not run them to install this release.
+**EN:** Optional restoration of manual fan requests after login following reboot, a clearer switch label, diagnostics with optional hostname in the ZIP name and email subject, improved license metadata and documentation in five languages. Independent cooling protection remains; no BIOS update. No automatic email sending. On 21 December 2026, 25% restoration and email delivery were verified on G15 in the predecessor to 1.0.5; all 70 automated tests passed for the final version. Emergency scenarios were simulated, not physically tested. Website images show earlier versions.
 
-## Feedback
-Contact: dcc.dejmon@gmail.com. Review diagnostics before sharing. The email action prepares a draft, not automatic sending. The public release must provide the matching source and a public issue tracker before the forum announcement.
+## Licence / License
+GNU GPL version 3 only (GPL-3.0-only) for the current release. [Full license](COPYING) · [License notice](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [LGPL 2.1](LGPL-2.1.txt).
+
+Kontakt / Contact: [dcc.dejmon@gmail.com](mailto:dcc.dejmon@gmail.com)
+
+© 2026 Miroslav Fotyi (Dejmon). DCC is not affiliated with or endorsed by Dell.
