@@ -1,4 +1,4 @@
-# Dejmon Control Center — 1.0.3
+# Dejmon Control Center — 1.0.5
 
 © 2026 Miroslav Fotyi (Dejmon) · ChatGPT · dcc.dejmon@gmail.com
 
@@ -9,7 +9,7 @@ Temperaturas, velocidad de ventiladores, batería, sistema, discos, SMART a peti
 Requiere distribución basada en Debian/Ubuntu, Python ≥ 3.10, GTK ≥ 4.8 y dependencias APT. Si se ejecuta la aplicación G15 original, restablezca primero la refrigeración automática del BIOS y ciérrela. Ejecute como usuario normal.
 
 ```bash
-sudo apt install ./dejmon-control-center_1.0.3_all.deb
+sudo apt install ./dejmon-control-center_1.0.5_all.deb
 dejmon-control-center
 ```
 
@@ -28,9 +28,31 @@ sudo apt remove dejmon-control-center
 GNU GPL v3.0 (GPL-3.0-only): software libre, incluido el uso comercial, modificación y distribución según GPL v3. Licencia completa en COPYING; los componentes externos conservan sus licencias (THIRD_PARTY_NOTICES.md). Autor Miroslav Fotyi (Dejmon), desarrollado con ayuda de ChatGPT. Independiente de Dell.
 
 ## Comentarios y diagnóstico
-En Ajustes, elija **Feedback and diagnostics**. Revise la vista previa completa antes de compartir. El ZIP contiene únicamente diagnostics.json con datos públicos del hardware y sistema, temperaturas, baterías, número de discos, refrigeración, hasta 50 eventos DCC predefinidos y descripción opcional (máx. 4000 caracteres). Novedades: ID aleatorio persistente del perfil DCC, ID aleatorio del informe, modelo y fecha y hora con desfase UTC. El nombre del equipo es opcional (desactivado por defecto; puede contener datos personales). El nombre del ZIP y el asunto se generan automáticamente. Elija **Save ZIP…** o **Prepare email…**, guarde el adjunto y compruebe el borrador, destinatario y adjunto. Si el cliente de correo no incorpora el adjunto, adjunte manualmente el ZIP guardado a un mensaje a dcc.dejmon@gmail.com. DCC no envía nada por sí solo. Sin números de serie, direcciones IP/MAC, contraseñas, registros brutos ni nuevas consultas SMART, acceso root o cambios de refrigeración. Los datos ausentes son null o listas vacías.
+En Ajustes, elija **Feedback and diagnostics**. Revise la vista previa completa antes de compartir. El ZIP contiene únicamente diagnostics.json con datos públicos del hardware y sistema, temperaturas, baterías, número de discos, refrigeración, hasta 50 eventos DCC predefinidos y descripción opcional (máx. 4000 caracteres). Novedades: ID aleatorio persistente del perfil DCC, ID aleatorio del informe, modelo y fecha y hora con desfase UTC. El nombre del equipo es opcional (activado por defecto; puede contener datos personales). El nombre del ZIP y el asunto se generan automáticamente. Elija **Save ZIP…** o **Prepare email…**, guarde el adjunto y compruebe el borrador, destinatario y adjunto. Si el cliente de correo no incorpora el adjunto, adjunte manualmente el ZIP guardado a un mensaje a dcc.dejmon@gmail.com. DCC no envía nada por sí solo. Sin números de serie, direcciones IP/MAC, contraseñas, registros brutos ni nuevas consultas SMART, acceso root o cambios de refrigeración. Los datos ausentes son null o listas vacías.
 1.0.3 conserva los botones compactos y el borrador de correo de TEST 1. Diagnóstico (esquema 3): datos de batería, modelos y tamaños de discos, SMART leído manualmente antes, nombres de gráficas y marcas temporales de los últimos 50 eventos. La salud de batería estima la capacidad completa respecto a la de diseño, no la carga actual. SMART incluye la hora de lectura; no hay una nueva consulta.
 
 La pérdida del icono mantiene diez segundos de margen. Si vuelve, la ventana sigue oculta. Si la pérdida persiste, 1.0.3 solicita una ventana minimizada en la barra de tareas sin llamar a present(); si falla la restauración, muestra la ventana para mantener DCC accesible. Depende del gestor de ventanas; la aparición inesperada tras desbloquear Zorin aún no se ha verificado en la práctica. La causa original no está confirmada. Se conservan la apertura manual y las alertas de protección. Refrigeración, protección, autorización SMART y BIOS no cambian.
 
 **Prepare email…** abre un borrador y reutiliza un ZIP guardado sin cambios. Compruebe destinatario y adjunto y envíe manualmente. El inicio no confirma la entrega.
+
+
+## 1.0.4 – restauración y diagnóstico
+Tras confirmar el control manual, **After restart ⚠** guarda el porcentaje y crea una entrada de inicio automático del usuario. DCC se inicia después de iniciar sesión y restaura como máximo una vez por arranque de Linux, solo con hardware compatible, perfil automático y temperaturas seguras. No mantiene el control manual antes del inicio de sesión ni con DCC detenido. La protección independiente, las autorizaciones y los límites térmicos no cambian. Si DCC detecta una intervención de protección, el retorno a BIOS o un fallo de restauración, elimina la preferencia. Desactivar la opción elimina solo su entrada de inicio. El 5–100 % es una solicitud, no RPM exactas.
+El nombre del equipo aparece seleccionado por defecto en la vista previa y puede desmarcarse. Encabeza el nombre ZIP y el asunto del correo junto al modelo, fecha y hora e ID aleatorios. No hay envío automático.
+El 21 de diciembre de 2026 se comprobó la versión previa 1.0.4~test1 en un Dell G15 5530 con Zorin OS 18.2: restauración de la solicitud del 25 % tras reiniciar, servicio de protección activo, ZIP de diagnóstico identificado y correo recibido con asunto y adjunto correctos. La versión final 1.0.4 solo cambia la etiqueta (texto blanco de alto contraste), la versión y la documentación; la regulación y protección no cambian. Las situaciones de emergencia se probaron en simulación, no en hardware físico. El 21 de diciembre de 2026 se confirmó en el Dell G15 la legibilidad del texto blanco corregido de After restart. Sin actualización de BIOS.
+
+## 1.0.5 – documentación y metadatos del catálogo
+Esta versión declara GPL-3.0-only en AppStream e incluye documentación y descripciones del catálogo en checo, inglés, alemán, español y francés. El control de ventiladores, la protección y el diagnóstico no cambian respecto a 1.0.4; no incluye actualización del BIOS. La visualización de los datos AppStream depende del instalador local.
+
+Desarrollo: ejecute `./build-and-test.sh` en el archivo de fuentes extraído. Ejecuta pruebas simuladas y genera el DEB sin controlar ventiladores reales. El archivo incluye todo el árbol de instalación y los scripts de pruebas.
+
+## Licencia y avisos de componentes de terceros
+El código original y los gráficos de DCC se distribuyen bajo GNU GPL únicamente versión 3 (GPL-3.0-only). Se permiten el uso, la modificación y el uso comercial según sus condiciones. La redistribución debe cumplir la GPL v3, incluida la entrega del código fuente correspondiente cuando proceda. Sin garantía en la medida permitida por la ley.
+
+El texto de licencia vinculante está en COPYING. LGPL-2.1.txt contiene el texto original de LGPL 2.1 para bibliotecas externas. El sistema instala por separado los componentes de terceros; consulte THIRD_PARTY_NOTICES.md para la lista y los enlaces a sus proyectos. Los textos y avisos originales siguen siendo los autorizados.
+
+Proyecto independiente de Dell. Los nombres de productos y distribuciones indican compatibilidad, no patrocinio. Solo los metadatos AppStream se ofrecen bajo CC0-1.0.
+
+[THIRD_PARTY_NOTICES.es.md](THIRD_PARTY_NOTICES.es.md)
+
+[COPYING](../COPYING) · [LGPL-2.1.txt](../LGPL-2.1.txt) · [LICENSE.md](../LICENSE.md) · [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)
