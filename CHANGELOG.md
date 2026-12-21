@@ -1,3 +1,57 @@
+# Dejmon Control Center 1.0.6 — 21. 12. 2026
+
+## Čeština
+
+DCC 1.0.6 bylo úspěšně testováno na notebooku Dell G15 5530 se systémem Zorin OS 18.2 při dlouhodobé výpočetní zátěži a souběžném provozu dalších aplikací. Praktické testování potvrdilo funkčnost ruční regulace ventilátorů, automatického zvýšení chlazení a přepínání mezi ručním řízením a řízením BIOSu.
+
+- Tlačítko 100 % přímo z režimu BIOS; při vysoké teplotě maximální požadavek a blokace snížení do ochlazení.
+- Hlavní panel nahoře uprostřed na X11, uložení ruční polohy; skrytí v systray při ztrátě ikony zachováno. Chování po probuzení zatím není prakticky potvrzeno.
+- Všech 84 automatických testů prošlo. Nouzové scénáře a extrémní teploty byly ověřeny pouze simulací; nejde o doporučení zahřívat hardware.
+- Zorin stále může zobrazovat „Neznámá licence“; skutečná licence zůstává GPL-3.0-only.
+- Před instalací obnovte automatické chlazení a ukončete DCC.
+
+## English
+
+DCC 1.0.6 was successfully tested on a Dell G15 5530 notebook running Zorin OS 18.2 under sustained computational load while other applications were running concurrently. Practical testing confirmed manual fan control, automatic cooling escalation and switching between manual and BIOS control.
+
+- 100% button directly from BIOS mode; maximum cooling request when hot, with lower requests blocked until cooling.
+- Main panel defaults to top center on X11 and remembers a manual position; deliberately hidden panel stays hidden on tray loss. Post-wake behavior has not yet been verified in practice.
+- All 84 automated tests passed. Emergency scenarios and extreme temperatures were tested in simulation only; deliberately heating hardware is not recommended.
+- Zorin may still show “Unknown license”; the actual license remains GPL-3.0-only.
+- Restore automatic cooling and quit DCC before installing.
+
+## Deutsch
+
+DCC 1.0.6 wurde auf einem Dell G15 5530 mit Zorin OS 18.2 unter anhaltender Rechenlast bei gleichzeitigem Betrieb weiterer Anwendungen erfolgreich getestet. Die Praxistests bestätigten die manuelle Lüfterregelung, die automatische Erhöhung der Kühlung und den Wechsel zwischen manueller und BIOS-Steuerung.
+
+- 100-%-Taste direkt aus dem BIOS-Modus; maximale Kühlanforderung bei Hitze, niedrigere Werte bis zur Abkühlung gesperrt.
+- Hauptfenster unter X11 oben mittig, manuelle Position wird gespeichert; bewusst ausgeblendetes Fenster bleibt bei Symbolverlust verborgen. Verhalten nach dem Aufwachen noch nicht praktisch bestätigt.
+- Alle 84 automatisierten Tests bestanden. Notfallszenarien und extreme Temperaturen wurden nur simuliert; gezieltes Erhitzen der Hardware wird nicht empfohlen.
+- Zorin kann weiterhin „Unbekannte Lizenz“ anzeigen; die tatsächliche Lizenz bleibt GPL-3.0-only.
+- Vor der Installation automatische Kühlung wiederherstellen und DCC beenden.
+
+## Español
+
+DCC 1.0.6 se probó con éxito en un Dell G15 5530 con Zorin OS 18.2 bajo carga de cálculo sostenida y con otras aplicaciones en funcionamiento simultáneo. Las pruebas prácticas confirmaron el control manual de los ventiladores, el aumento automático de la refrigeración y el cambio entre control manual y BIOS.
+
+- Botón 100 % directamente desde el modo BIOS; solicitud de refrigeración máxima con temperatura alta y bloqueo de valores inferiores hasta el enfriamiento.
+- Panel centrado arriba en X11, posición manual guardada; un panel ocultado a propósito permanece oculto si se pierde el icono. El comportamiento tras la reactivación aún no se ha verificado en la práctica.
+- Las 84 pruebas automatizadas se superaron. Los escenarios de emergencia y las temperaturas extremas solo se simularon; no se recomienda calentar el hardware deliberadamente.
+- Zorin puede seguir mostrando «Licencia desconocida»; la licencia real sigue siendo GPL-3.0-only.
+- Restablezca la refrigeración automática y cierre DCC antes de instalar.
+
+## Français
+
+DCC 1.0.6 a été testé avec succès sur un Dell G15 5530 sous Zorin OS 18.2, avec une charge de calcul prolongée et d’autres applications exécutées simultanément. Les essais pratiques ont confirmé la commande manuelle des ventilateurs, l’augmentation automatique du refroidissement et le passage entre les commandes manuelle et BIOS.
+
+- Bouton 100 % directement depuis le mode BIOS ; consigne maximale en cas de température élevée, réduction bloquée jusqu’au refroidissement.
+- Panneau centré en haut sous X11, position manuelle mémorisée ; le panneau volontairement masqué le reste si l’icône disparaît. Comportement après la sortie de veille pas encore confirmé en pratique.
+- Les 84 tests automatisés ont réussi. Les situations d’urgence et les températures extrêmes ont seulement été simulées ; il n’est pas recommandé de chauffer volontairement le matériel.
+- Zorin peut toujours indiquer « Licence inconnue » ; la licence réelle reste GPL-3.0-only.
+- Rétablir le refroidissement automatique et quitter DCC avant installation.
+
+---
+
 # Dejmon Control Center – 1.0.5 (21. 12. 2026)
 
 ## Čeština
