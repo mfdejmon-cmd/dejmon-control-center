@@ -1,4 +1,4 @@
-/* Archived DEB counts from the last recorded pre-removal snapshot, 2026-12-21 12:43:56 UTC. */
+/* Archived DEB counts from the last recorded pre-removal snapshot, 2026-12-21 15:18:34 UTC. */
 (() => {
   "use strict";
   const repo = "mfdejmon-cmd/dejmon-control-center";
@@ -6,7 +6,7 @@
       location.hostname === "mfdejmon-cmd.github.io" &&
       /^\/dejmon-control-center(?:\/|$)/.test(location.pathname);
   const goatCode = "dejmon-control-center";
-  const archived = new Map([["v1.0.5",2],["v1.0.3",3],["v1.0.2",1],["v1.0.1",3],["v1.0.0",2]]);
+  const archived = new Map([["v1.0.6",1],["v1.0.5",2],["v1.0.3",3],["v1.0.2",1],["v1.0.1",3],["v1.0.0",2]]);
   const states = {visits: null, downloads: null};
   function refreshLabels() {
     const lang = document.documentElement.lang;
@@ -14,9 +14,9 @@
     const unavailable = {cs:"Zatím nedostupné",en:"Not available yet",de:"Noch nicht verfügbar"};
     const archivedLabel = {cs:"Archiv + aktuální",en:"Archive + current",de:"Archiv + aktuell"};
     const note = {
-      cs:"Stažení = aktuální DEB počty a archiv odstraněných balíčků (11 zaznamenaných stažení, bez dvojího započtení). Nejde o počet instalací. Návštěvnost měří GoatCounter; blokování požadavků může skrýt údaj.",
-      en:"Downloads = current DEB counts and an archive of removed assets (11 recorded downloads, no double counting). Not installations. GoatCounter measures visits; blocked requests may hide the count.",
-      de:"Downloads = aktuelle DEB-Zahlen und Archiv entfernter Dateien (11 erfasste Downloads, ohne Doppelzählung). Keine Installationszahlen. GoatCounter zählt Besuche; blockierte Anfragen können die Anzeige verhindern."
+      cs:"Stažení = aktuální DEB počty a archiv odstraněných balíčků (12 zaznamenaných stažení, bez dvojího započtení). Nejde o počet instalací. Návštěvnost měří GoatCounter; blokování požadavků může skrýt údaj.",
+      en:"Downloads = current DEB counts and an archive of removed assets (12 recorded downloads, no double counting). Not installations. GoatCounter measures visits; blocked requests may hide the count.",
+      de:"Downloads = aktuelle DEB-Zahlen und Archiv entfernter Dateien (12 erfasste Downloads, ohne Doppelzählung). Keine Installationszahlen. GoatCounter zählt Besuche; blockierte Anfragen können die Anzeige verhindern."
     };
     const noteElement = document.getElementById("counter-note");
     if (noteElement) noteElement.textContent = note[lang] || note.cs;
@@ -74,7 +74,7 @@
         totals.set(r.tag_name,count);
       }
       if(rows.length<100) {
-        for(const [tag,n] of archived) totals.set(tag,Math.max(totals.get(tag)??0,n));
+        for(const [tag,n] of archived) totals.set(tag,(totals.get(tag)??0)+n);
         const count=[...totals.values()].reduce((a,b)=>a+b,0);
         if(!Number.isSafeInteger(count)) throw Error("Invalid total");
         states.downloads=count;refreshLabels();
