@@ -11,5 +11,3 @@ Project: independent of Dell. Product and distribution names identify compatibil
 https://www.gnu.org/licenses/gpl-3.0.html
 
 [THIRD_PARTY_NOTICES.en.md](THIRD_PARTY_NOTICES.en.md)
-
-[COPYING](../COPYING) · [LGPL-2.1.txt](../LGPL-2.1.txt) · [LICENSE.md](../LICENSE.md) · [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)

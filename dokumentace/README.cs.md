@@ -1,4 +1,4 @@
-# Dejmon Control Center — 1.0.5
+# Dejmon Control Center — 1.0.6
 
 © 2026 Miroslav Fotyi (Dejmon) · ChatGPT · dcc.dejmon@gmail.com
 
@@ -9,12 +9,12 @@ Teploty, otáčky ventilátorů, baterie, systém, disky, SMART na vyžádání,
 Vyžaduje distribuci založenou na Debianu/Ubuntu, Python ≥ 3.10, GTK ≥ 4.8 a závislosti APT. Na stroji s původním G15 programem nejdřív obnovte automatické řízení BIOS a ukončete původní aplikaci. Spouštějte jako běžný uživatel.
 
 ```bash
-sudo apt install ./dejmon-control-center_1.0.5_all.deb
+sudo apt install ./dejmon-control-center_1.0.6_all.deb
 dejmon-control-center
 ```
 
 ## Bezpečnost
-Ruční regulace pouze na Dell G15 5530 s ovladačem alienware_wmi, vhodným profilem a pro místního aktivního správce (sudo). Začíná s požadavkem 100 %. Hodnoty v procentech jsou požadavky boost, nikoli přesné otáčky. Nezávislá služba se pokouší obnovit automatické chlazení (balanced), pokud teploty překročí ochranné meze, zmizí snímače nebo program přestane potvrzovat spojení po 10 sekundách. Při nepotvrzeném návratu přerušte zátěž a obnovte automatické chlazení. Nouzový návrat při pádu, přehřátí nebo ztrátě snímačů byl automaticky testován v simulaci, ne na fyzickém notebooku. Před aktualizací či odinstalací vraťte řízení na BIOS a ukončete DCC. Ostatní modely nadále pouze měří. SMART pouze na vyžádání, může probudit disk. Omezený pomocník používá vlastní Polkit akci; bez hesla pro aktivního místního správce ve skupině sudo, ostatní podle systémového ověření. Vyžaduje diskseq v jádře, pouze celé SATA/SCSI sd* a NVMe disky s dostupným ovladačem. Speciální USB převodníky nemusejí fungovat. Výsledek SMART není zárukou bezporuchovosti; při chybě může panel zobrazit označená starší data.
+Ruční regulace pouze na Dell G15 5530 s ovladačem alienware_wmi, vhodným profilem a pro místního aktivního správce (sudo). Začíná s požadavkem 100 %. Hodnoty v procentech jsou požadavky boost, nikoli přesné otáčky. Nezávislá služba při vysoké teplotě požaduje boost 255 (100 %) a nepovolí nižší požadavek do poklesu teploty. Při ztrátě snímačů, chybě ovladače, nulových otáčkách po době rozběhu při maximu nebo ztrátě spojení po 10 sekundách se pokusí obnovit automatické chlazení (balanced). Při nepotvrzeném návratu přerušte zátěž a obnovte automatické chlazení. Nouzový návrat při pádu, přehřátí nebo ztrátě snímačů byl automaticky testován v simulaci, ne na fyzickém notebooku. Před aktualizací či odinstalací vraťte řízení na BIOS a ukončete DCC. Ostatní modely nadále pouze měří. SMART pouze na vyžádání, může probudit disk. Omezený pomocník používá vlastní Polkit akci; bez hesla pro aktivního místního správce ve skupině sudo, ostatní podle systémového ověření. Vyžaduje diskseq v jádře, pouze celé SATA/SCSI sd* a NVMe disky s dostupným ovladačem. Speciální USB převodníky nemusejí fungovat. Výsledek SMART není zárukou bezporuchovosti; při chybě může panel zobrazit označená starší data.
 
 ## Odinstalace a nastavení
 Nastavení je v ~/.config/dejmon-control-center-test/ (nebo XDG_CONFIG_HOME). Spouštění s --minimized skryje okno pouze při potvrzeném systray. DEB autostart ve výchozím stavu nezapíná; volba Po restartu jej zapne jen po výslovném výběru. Odinstalace odstraní také pomocníky SMART a chlazení, službu a pravidla Polkit, uživatelská konfigurace zůstává.
@@ -55,4 +55,7 @@ Projekt je nezávislý na společnosti Dell. Názvy produktů a distribucí ozna
 
 [THIRD_PARTY_NOTICES.cs.md](THIRD_PARTY_NOTICES.cs.md)
 
-[COPYING](../COPYING) · [LGPL-2.1.txt](../LGPL-2.1.txt) · [LICENSE.md](../LICENSE.md) · [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)
+## Novinky 1.0.6
+Tlačítko 100 % přechází z BIOSu přímo na ověřený ruční požadavek maxima i při vysoké teplotě. Hodnota boost není zárukou skutečných otáček. Při kritické teplotě přerušte zátěž a bezpečně vypněte počítač; ochrany hardwaru se nemění. Panel v X11 standardně nahoře uprostřed, ruční poloha se ukládá. Na Waylandu rozhoduje kompozitor. Panel skrytý uživatelem se po ztrátě systray sám neotevírá; obnovte jej ikonou nebo z nabídky aplikací. Bez potvrzené ikony se při prvním spuštění s --minimized otevře. Licence GPL-3.0-only je také v popisu DEB; zobrazení licence závisí na instalátoru. 
+
+DCC 1.0.6 bylo úspěšně testováno na notebooku Dell G15 5530 se systémem Zorin OS 18.2 při dlouhodobé výpočetní zátěži a souběžném provozu dalších aplikací. Praktické testování potvrdilo funkčnost ruční regulace ventilátorů, automatického zvýšení chlazení a přepínání mezi ručním řízením a řízením BIOSu. Všech 84 automatických testů prošlo. Nouzové scénáře a extrémní teploty byly ověřeny pouze simulací; nejde o doporučení zahřívat hardware. Zorin stále může zobrazovat „Neznámá licence“; skutečná licence zůstává GPL-3.0-only.

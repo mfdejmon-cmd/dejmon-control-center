@@ -17,5 +17,3 @@ Licence DCC GPL-3.0-only se nevztahuje na externí součásti. DEB obsahuje kód
 | wmctrl, sudo, dmidecode, flatpak, apt | Samostatné systémové nástroje s vlastními licencemi; viz oznámení instalovaných balíčků. |
 
 Přesné licence a autorská oznámení instalovaných verzí poskytují distribuční balíčky v /usr/share/doc/<balíček>/copyright. Zdrojové kódy jsou dostupné v původních projektech a distribučních zdrojových balíčcích. Tento přehled nenahrazuje úplná licenční znění. DCC licence těchto součástí nemění. DCC je nezávislý na společnosti Dell; názvy označují kompatibilitu, nikoli podporu výrobce. Historické snímky ukazují starší rozhraní.
-
-[COPYING](../COPYING) · [LGPL-2.1.txt](../LGPL-2.1.txt) · [LICENSE.md](../LICENSE.md) · [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)

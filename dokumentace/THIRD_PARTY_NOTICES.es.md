@@ -17,5 +17,3 @@ La licencia GPL-3.0-only de DCC no se aplica a componentes externos. El DEB cont
 | wmctrl, sudo, dmidecode, flatpak, apt | Herramientas independientes con sus propias licencias; consulte los avisos de los paquetes instalados. |
 
 Las licencias y avisos exactos de las versiones instaladas se incluyen en los paquetes de la distribución en /usr/share/doc/<paquete>/copyright. El código fuente está disponible en los proyectos originales y los paquetes fuente de la distribución. Este resumen no sustituye los textos completos. DCC no cambia las licencias de estos componentes. DCC es independiente de Dell; los nombres indican compatibilidad, no patrocinio. Las capturas históricas muestran la interfaz anterior.
-
-[COPYING](../COPYING) · [LGPL-2.1.txt](../LGPL-2.1.txt) · [LICENSE.md](../LICENSE.md) · [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)

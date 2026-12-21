@@ -11,5 +11,3 @@ Projekt je nezávislý na společnosti Dell. Názvy produktů a distribucí ozna
 https://www.gnu.org/licenses/gpl-3.0.html
 
 [THIRD_PARTY_NOTICES.cs.md](THIRD_PARTY_NOTICES.cs.md)
-
-[COPYING](../COPYING) · [LGPL-2.1.txt](../LGPL-2.1.txt) · [LICENSE.md](../LICENSE.md) · [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)

@@ -1,4 +1,4 @@
-# Dejmon Control Center — 1.0.5
+# Dejmon Control Center — 1.0.6
 
 © 2026 Miroslav Fotyi (Dejmon) · ChatGPT · dcc.dejmon@gmail.com
 
@@ -9,12 +9,12 @@ Températures, vitesses des ventilateurs, batterie, système, disques, SMART sur
 Distribution basée sur Debian/Ubuntu, Python ≥ 3.10, GTK ≥ 4.8 et dépendances APT requis. Si l’ancienne application G15 est active, rétablir d’abord le refroidissement automatique du BIOS puis quitter celle-ci. Lancer sans privilèges root.
 
 ```bash
-sudo apt install ./dejmon-control-center_1.0.5_all.deb
+sudo apt install ./dejmon-control-center_1.0.6_all.deb
 dejmon-control-center
 ```
 
 ## Sécurité
-Commande manuelle uniquement sur Dell G15 5530 avec alienware_wmi et administrateur sudo local actif. Démarrage avec consigne boost 100 %, pas le régime exact. Un service indépendant tente de rétablir le refroidissement automatique (balanced) en cas de température excessive, capteurs indisponibles ou absence de confirmation pendant 10 secondes. Arrêter la charge si échec. Le retour d’urgence en cas de panne, de surchauffe ou de perte de capteurs a été testé en simulation, pas sur matériel réel. Avant mise à jour ou désinstallation, rétablir la commande BIOS et quitter DCC. Autres modèles en surveillance seule. SMART sur demande, peut réveiller un disque. Assistant limité avec action Polkit dédiée : administrateurs locaux actifs du groupe sudo sans mot de passe, autres selon authentification système. Exige diskseq du noyau ; uniquement disques SATA/SCSI sd* et NVMe entiers avec pilotes disponibles. Certains ponts USB peuvent ne pas fonctionner. SMART ne garantit pas la fiabilité ; en cas d’erreur, les anciennes données signalées peuvent rester affichées.
+Commande manuelle uniquement sur Dell G15 5530 avec alienware_wmi et administrateur sudo local actif. Démarrage avec consigne boost 100 %, pas le régime exact. En cas de température élevée, le service indépendant demande le boost maximal (255, 100 %) et bloque les valeurs inférieures jusqu’au refroidissement. En cas de capteur ou pilote défaillant, de régime nul après le délai de démarrage au maximum ou de perte de confirmation pendant 10 secondes, il tente le retour au refroidissement automatique (balanced). Arrêter la charge si échec. Le retour d’urgence en cas de panne, de surchauffe ou de perte de capteurs a été testé en simulation, pas sur matériel réel. Avant mise à jour ou désinstallation, rétablir la commande BIOS et quitter DCC. Autres modèles en surveillance seule. SMART sur demande, peut réveiller un disque. Assistant limité avec action Polkit dédiée : administrateurs locaux actifs du groupe sudo sans mot de passe, autres selon authentification système. Exige diskseq du noyau ; uniquement disques SATA/SCSI sd* et NVMe entiers avec pilotes disponibles. Certains ponts USB peuvent ne pas fonctionner. SMART ne garantit pas la fiabilité ; en cas d’erreur, les anciennes données signalées peuvent rester affichées.
 
 ## Désinstallation et réglages
 Réglages dans ~/.config/dejmon-control-center-test/ (ou XDG_CONFIG_HOME). --minimized masque seulement après confirmation de l’enregistrement de l’icône. Le DEB n’active pas le démarrage automatique. La désinstallation supprime aussi les assistants SMART et de refroidissement, le service et les fichiers Polkit ; les réglages personnels restent.
@@ -55,4 +55,7 @@ Projet indépendant de Dell. Les marques et noms de distributions indiquent la c
 
 [THIRD_PARTY_NOTICES.fr.md](THIRD_PARTY_NOTICES.fr.md)
 
-[COPYING](../COPYING) · [LGPL-2.1.txt](../LGPL-2.1.txt) · [LICENSE.md](../LICENSE.md) · [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)
+## Nouveautés de 1.0.6
+Le bouton 100 % demande le refroidissement manuel maximal depuis le mode BIOS même à température élevée. Le boost ne garantit pas le régime réel. En cas de température critique, arrêter la charge et éteindre en toute sécurité ; les protections matérielles restent inchangées. Sous X11, le panneau démarre en haut au centre et mémorise sa position manuelle ; sous Wayland, le compositeur décide. Un panneau volontairement masqué le reste si l’icône disparaît ; le rouvrir via l’icône ou le menu d’applications. Au premier lancement --minimized sans icône confirmée, le panneau s’ouvre. GPL-3.0-only figure aussi dans la description DEB ; l’affichage dépend de l’installateur. 
+
+DCC 1.0.6 a été testé avec succès sur un Dell G15 5530 sous Zorin OS 18.2, avec une charge de calcul prolongée et d’autres applications exécutées simultanément. Les essais pratiques ont confirmé la commande manuelle des ventilateurs, l’augmentation automatique du refroidissement et le passage entre les commandes manuelle et BIOS. Les 84 tests automatisés ont réussi. Les situations d’urgence et les températures extrêmes ont seulement été simulées ; il n’est pas recommandé de chauffer volontairement le matériel. Zorin peut toujours indiquer « Licence inconnue » ; la licence réelle reste GPL-3.0-only.

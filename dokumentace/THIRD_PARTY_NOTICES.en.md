@@ -19,5 +19,3 @@ DCC's GPL-3.0-only license does not apply to third-party components. The DEB con
 Exact license terms and copyright notices for the installed versions are supplied by their respective distribution packages in /usr/share/doc/<package>/copyright. A copy of LGPL 2.1 accompanies DCC (LGPL-2.1.txt). The external component source code is available from the upstream projects and distribution source packages. DCC does not change the licenses of those separately installed components. The table is an overview, not a replacement for their complete licenses and file-specific notices.
 
 DCC is independent of Dell. Product and distribution names identify hardware/software compatibility, not sponsorship. Historical screenshots show the earlier development interface.
-
-[COPYING](../COPYING) · [LGPL-2.1.txt](../LGPL-2.1.txt) · [LICENSE.md](../LICENSE.md) · [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)

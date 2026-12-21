@@ -11,5 +11,3 @@ Proyecto independiente de Dell. Los nombres de productos y distribuciones indica
 https://www.gnu.org/licenses/gpl-3.0.html
 
 [THIRD_PARTY_NOTICES.es.md](THIRD_PARTY_NOTICES.es.md)
-
-[COPYING](../COPYING) · [LGPL-2.1.txt](../LGPL-2.1.txt) · [LICENSE.md](../LICENSE.md) · [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)

@@ -1,4 +1,4 @@
-# Dejmon Control Center — 1.0.5
+# Dejmon Control Center — 1.0.6
 
 © 2026 Miroslav Fotyi (Dejmon) · ChatGPT · dcc.dejmon@gmail.com
 
@@ -9,12 +9,12 @@ Temperatures, fan speeds, battery, system information, disks, on-demand SMART, t
 Requires a Debian/Ubuntu-based distribution, Python ≥ 3.10, GTK ≥ 4.8 and APT dependencies. If the original G15 app is running, restore automatic BIOS cooling first and quit the original app. Run as a regular user.
 
 ```bash
-sudo apt install ./dejmon-control-center_1.0.5_all.deb
+sudo apt install ./dejmon-control-center_1.0.6_all.deb
 dejmon-control-center
 ```
 
 ## Safety
-Manual control is restricted to Dell G15 5530 with alienware_wmi, supported profiles and an active local sudo administrator. It starts at a 100% boost request, not exact RPM. An independent service attempts automatic cooling (balanced) on unsafe temperatures, unavailable sensors or a lost 10-second lease. Stop load if restoration is not confirmed. Recovery from a crash, overheating or sensor loss was tested in simulation, not on physical hardware. Restore BIOS control and quit DCC before updating or removing it. Other models remain monitoring-only. SMART is on demand and may wake disks. The restricted helper uses a dedicated Polkit action; active local administrators in the sudo group can read without a password, others follow system authentication. Kernel diskseq is required; only whole SATA/SCSI sd* and NVMe devices with available drivers. Special USB bridges may not work. SMART does not guarantee drive reliability; a failed refresh may retain clearly marked older data.
+Manual control is restricted to Dell G15 5530 with alienware_wmi, supported profiles and an active local sudo administrator. It starts at a 100% boost request, not exact RPM. At high temperature the independent service requests maximum boost (255, 100%) and refuses lower cooling until temperature falls. On sensor or driver failure, zero RPM after a spin-up grace period at maximum, or a lost 10-second lease, it attempts automatic cooling (balanced). Stop load if restoration is not confirmed. Recovery from a crash, overheating or sensor loss was tested in simulation, not on physical hardware. Restore BIOS control and quit DCC before updating or removing it. Other models remain monitoring-only. SMART is on demand and may wake disks. The restricted helper uses a dedicated Polkit action; active local administrators in the sudo group can read without a password, others follow system authentication. Kernel diskseq is required; only whole SATA/SCSI sd* and NVMe devices with available drivers. Special USB bridges may not work. SMART does not guarantee drive reliability; a failed refresh may retain clearly marked older data.
 
 ## Removal and settings
 Settings are in ~/.config/dejmon-control-center-test/ (or XDG_CONFIG_HOME). --minimized hides only when tray registration is confirmed. The DEB does not enable autostart by default; After restart enables it only when explicitly selected. Removal also removes the SMART and cooling helpers, service and Polkit files; user settings remain.
@@ -55,4 +55,7 @@ Project: independent of Dell. Product and distribution names identify compatibil
 
 [THIRD_PARTY_NOTICES.en.md](THIRD_PARTY_NOTICES.en.md)
 
-[COPYING](../COPYING) · [LGPL-2.1.txt](../LGPL-2.1.txt) · [LICENSE.md](../LICENSE.md) · [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)
+## What's new in 1.0.6
+The 100% button enters manual maximum cooling directly from BIOS mode even when hot. Boost is a request, not guaranteed RPM. At critical temperatures stop workload and shut down safely; hardware protections remain unchanged. The main panel defaults to top center on X11 and remembers a manual position; Wayland placement depends on the compositor. A deliberately hidden panel stays hidden on tray loss; reopen via the tray or app launcher. On initial --minimized launch without a confirmed tray, the panel opens. GPL-3.0-only is also stated in the DEB description; license display depends on the installer. 
+
+DCC 1.0.6 was successfully tested on a Dell G15 5530 notebook running Zorin OS 18.2 under sustained computational load while other applications were running concurrently. Practical testing confirmed manual fan control, automatic cooling escalation and switching between manual and BIOS control. All 84 automated tests passed. Emergency scenarios and extreme temperatures were tested in simulation only; deliberately heating hardware is not recommended. Zorin may still show “Unknown license”; the actual license remains GPL-3.0-only.
