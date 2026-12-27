@@ -43,46 +43,6 @@
   function validAsset(a) {
     return a && typeof a.name==="string" && a.name.toLowerCase().endsWith(".deb") && Number.isSafeInteger(a.download_count) && a.download_count>=0;
   }
-  async function releases() {
-    const totals = new Map();
-    for(let page=1; page<=20; page++){
-      const rows=await get("https://api.github.com/repos/"+repo+"/releases?per_page=100&page="+page);
-      if(!Array.isArray(rows)) throw Error("Unexpected response");
-      for(const r of rows){
-        if(!r || r.draft) continue;
-        if(typeof r.tag_name!=="string" || totals.has(r.tag_name) || !Array.isArray(r.assets)) throw Error("Invalid release");
-        let assets=r.assets;
-        if(assets.length>=100){
-          if(!Number.isSafeInteger(r.id)) throw Error("Invalid release ID");
-          assets=[];
-          for(let ap=1;ap<=20;ap++){
-            const part=await get("https://api.github.com/repos/"+repo+"/releases/"+r.id+"/assets?per_page=100&page="+ap);
-            if(!Array.isArray(part)) throw Error("Invalid assets");
-            assets.push(...part);
-            if(part.length<100) break;
-            if(ap===20) throw Error("Asset pagination");
-          }
-        }
-        let count=0;
-        for(const a of assets){
-          if(!a || typeof a.name!=="string") throw Error("Invalid asset");
-          if(!a.name.toLowerCase().endsWith(".deb")) continue;
-          if(!validAsset(a)) throw Error("Invalid count");
-          count+=a.download_count;
-          if(!Number.isSafeInteger(count)) throw Error("Invalid count");
-        }
-        totals.set(r.tag_name,count);
-      }
-      if(rows.length<100) {
-        for(const [tag,n] of archived) totals.set(tag,(totals.get(tag)??0)+n);
-        const count=[...totals.values()].reduce((a,b)=>a+b,0);
-        if(!Number.isSafeInteger(count)) throw Error("Invalid total");
-        states.downloads=count;refreshLabels();
-        return;
-      }
-    }
-    throw Error("Release pagination");
-  }
   async function visits() {
     if(!/^[a-z0-9-]{2,63}$/.test(goatCode)) return;
     const base="https://"+goatCode+".goatcounter.com";
@@ -94,11 +54,17 @@
     script.setAttribute("data-goatcounter-settings",JSON.stringify({path:"/dcc-site",title:"Dejmon Control Center",referrer:""}));
     document.head.appendChild(script);
     }
-    const data=await get(base+"/counter/"+encodeURIComponent("/dcc-site")+".json");
-    if(typeof data.count==="string" && /^[\d\s,.]+$/.test(data.count)) {
-      states.visits=data.count;refreshLabels();
+    const data=await get("https://raw.githubusercontent.com/mfdejmon-cmd/dejmon-software-development/statistiky/statistiky.json");
+    const p=data.projects?.dcc;
+    if(!p)return;
+    if(Number.isSafeInteger(p.visits)&&p.visits>=0)states.visits=p.visits;
+    if(p.downloads && Number.isSafeInteger(p.archivedDeb)){
+      const assets=Object.values(p.downloads.assets||{});
+      const deb=assets.filter(a=>a.kind==="deb").reduce((n,a)=>n+a.count,0);
+      if(Number.isSafeInteger(deb)&&deb>=0)states.downloads=deb+p.archivedDeb;
     }
+    refreshLabels();
   }
   refreshLabels();
-  if(publicSite){releases().catch(()=>{});visits().catch(()=>{});}
+  if(publicSite){visits().catch(()=>{});}
 })();
